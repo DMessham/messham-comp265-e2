@@ -1,9 +1,25 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function DetailsScreen() {
+export default function Details() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Details screen</Text>
+      <Stack.Screen
+        options={{
+          title: params.name,
+          headerStyle: { backgroundColor: 'lightblue',  },
+          headerBackVisible: true,
+        }}
+      />
+      <Text
+        onPress={() => {
+          router.setParams({ name: 'Updated' });
+        }}>
+        Update the title
+      </Text>
     </View>
   );
 }
@@ -11,11 +27,17 @@ export default function DetailsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#25292e',
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
+    color: '#fff',
+    backgroundColor: '#25292e',
   },
   text: {
+    color: '#fff',
+  },
+  button: {
+    fontSize: 20,
+    textDecorationLine: 'underline',
     color: '#fff',
   },
 });
