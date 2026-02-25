@@ -1,28 +1,10 @@
-import { Stack } from 'expo-router';
-
-import { StatusBar } from 'expo-status-bar';
-
-export default function Layout() {
+import { Tabs } from 'expo-router';
+export default function TabLayout() {
   return (
-    
-    <>
-    <Stack
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: '#31641e',
-        },
-        headerTintColor: '#fff',
-        headerTitleStyle: {
-          fontWeight: 'bold',
-        },
-      }}>
-      {/* Optionally configure static options outside the route.*/}
-      
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      
-    </Stack>
-    <StatusBar/>
-    </>
+    <Tabs >
+      <Tabs.Screen name="home" options={{title: 'TransitTrack' }} />
+      <Tabs.Screen name="profile" options={{ headerShown: false }} />
+      <Tabs.Screen name="+not-found" options={{ href: null, title: 'TransitTrack: ERROR' }} />
+    </Tabs>
   );
 }

@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 
 export default function Details() {
@@ -7,12 +7,6 @@ export default function Details() {
 
   return (
     <View style={styles.container}>
-      <Stack.Screen
-        options={{
-          title: params.name,
-          headerStyle: { backgroundColor: 'lightblue' },
-        }}
-      />
       <Text
         onPress={() => {
           router.setParams({ name: 'Updated' });

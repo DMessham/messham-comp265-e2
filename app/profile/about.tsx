@@ -1,6 +1,9 @@
-import { Text, View, StyleSheet } from 'react-native';
 
+import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View, Text } from "react-native";
+import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 export default function AboutScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
   return (
     <>
       <View style={styles.container}>
