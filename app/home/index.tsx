@@ -5,10 +5,7 @@ export default function App() {
   return (
     <>
     <View style={styles.container}>
-      <Text style={styles.text}>Home screen</Text>
-      <Link href="/profile/about" style={styles.button}>
-        Go to About screen
-      </Link>
+      <Text style={styles.titleText}>Home screen</Text>
       <Link href="/home/details" style={styles.button}>
         Go to Details screen
       </Link>

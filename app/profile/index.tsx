@@ -14,7 +14,7 @@ export default function AboutScreen() {
             }}
         />
         <View style={styles.container}>
-            <Text style={styles.text}>Profile</Text>
+            <Text style={styles.titleText}>Profile</Text>
             <Link href="/profile/settings" style={styles.button}>
                 Settings
             </Link>
