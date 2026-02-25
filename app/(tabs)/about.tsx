@@ -35,4 +35,9 @@ const styles = StyleSheet.create({
     color: '#fff8',
     fontSize: 20
   },
+  button: {
+    fontSize: 20,
+    textDecorationLine: 'underline',
+    color: '#fff',
+  },
 });

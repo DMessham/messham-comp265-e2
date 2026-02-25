@@ -25,19 +25,27 @@ export default function Details() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: '#fff',
-    backgroundColor: '#25292e',
-  },
-  text: {
-    color: '#fff',
-  },
-  button: {
-    fontSize: 20,
-    textDecorationLine: 'underline',
-    color: '#fff',
-  },
-});
+    container: {
+      flex: 1,
+      backgroundColor: '#25292e',
+      justifyContent: 'center',
+      alignItems: 'center',
+      fontSize: 16
+    },
+    text: {
+      color: '#fff',
+    },
+    titleText: {
+      color: '#fff',
+      fontSize: 36
+    },
+    labelText: {
+      color: '#fff8',
+      fontSize: 20
+    },
+    button: {
+      fontSize: 20,
+      textDecorationLine: 'underline',
+      color: '#fff',
+    },
+  });

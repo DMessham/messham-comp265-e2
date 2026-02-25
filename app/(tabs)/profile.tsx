@@ -13,17 +13,26 @@ export default function AboutScreen() {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
-        backgroundColor: '#25292e',
-        alignItems: 'center',
-        justifyContent: 'center',
+      flex: 1,
+      backgroundColor: '#25292e',
+      justifyContent: 'center',
+      alignItems: 'center',
+      fontSize: 16
     },
     text: {
-        color: '#fff',
+      color: '#fff',
+    },
+    titleText: {
+      color: '#fff',
+      fontSize: 36
+    },
+    labelText: {
+      color: '#fff8',
+      fontSize: 20
     },
     button: {
-        fontSize: 20,
-        textDecorationLine: 'underline',
-        color: '#fff',
+      fontSize: 20,
+      textDecorationLine: 'underline',
+      color: '#fff',
     },
-});
+  });
