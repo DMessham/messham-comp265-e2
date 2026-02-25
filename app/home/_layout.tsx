@@ -13,6 +13,7 @@ export default function RootLayout() {
         fontWeight: 'bold',
       },
     }}>    
+    <Stack.Screen name="index" options={{title: 'Home' }} />
     </Stack>
   );
 }
