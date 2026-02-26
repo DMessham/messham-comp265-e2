@@ -133,9 +133,7 @@ export default function App( {
                                 )}
                                 style={styles.routesRow}
                             />
-                            <Link href="/home/details" style={styles.button}>
-                              Show On Map
-                            </Link>
+                            
                             <View style={styles.stopsCard}>
                                 {/* TODO: make hide/show functions work */}
                                 <React.Fragment key={`${row.name}-stoplistHeader`}>
@@ -143,6 +141,8 @@ export default function App( {
                                         title={`${row.stops.length} stops`}
                                         titleStyle={styles.routesTemps}
                                         right={() => (
+                                          <>
+                                            <Link href="/home/details" style={styles.button}> Show On Map</Link>
                                             <IconButton
                                                 icon="chevron-down"
                                                 size={22}
@@ -151,7 +151,12 @@ export default function App( {
                                                 style={styles.iconBtnTight}
                                             // onPress={onPressSettings}
                                             />
+                                          </>
+                                            
                                         )}
+
+
+                                        
                                         style={styles.stoplistHeaderRow}
                                     />
 
@@ -176,6 +181,7 @@ export default function App( {
                                                 <Text style={styles.routesTemps}>
                                                     In {row2.arrivalTime} & {row2.nextArrivalTime} Minutes
                                                 </Text>
+                                                
                                             )}
                                             style={styles.routesRow}
                                         />
@@ -185,6 +191,7 @@ export default function App( {
                                     </React.Fragment>
                                 ))}
                             </View>
+                            
                         </React.Fragment>
                     </View>
 
