@@ -1,43 +1,8 @@
 import { Link, } from 'expo-router';
-import {
-  Appbar,
-  Button,
-  Divider,
-  IconButton,
-  List,
-  Switch,
-  Text,
-  TextInput
-} from "react-native-paper";
 import { Spacing } from "../../constants/theme";
 import * as React from "react";
-import { useState } from 'react';
 import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View } from "react-native";
 
-type routesRow = {
-  name: string;
-  routeNumber: string;  // MaterialIcon name, e.g. "weather-cloudy"
-  arrivalTime: number;
-  nextArrivalTime: number;
-  onestopID: string;
-  stops: stopListItem[]
-};
-
-type stopListItem = {
-  name: string;
-  address: string;
-  arrivalTime: number;
-  nextArrivalTime: number;
-  latitude: number;
-  longitude: number;
-  onestopID: string;
-  transitID: string;
-};
-
-
-const transitFeedID = "o-c9k0-saskatoontransit"; //saskatoon transit
-
-const apiBaseURL = 'https://transit.land/api/v2/rest'
 
 let onColor = "rgb(95,155,95)"
 
@@ -58,31 +23,6 @@ export default function App() {
         <Link href="/home/details" style={styles.button}>
           Go to Details screen
         </Link>
-      </View>
-      <View style={styles.hero}>
-
-        <ActivityIndicator size="large" color={onColor} />
-        <Text style={styles.hero}>It's taking a while to load maps...</Text>
-        <View style={styles.illustrationWrap}>
-        </View>
-        {/* TODO: add map */}
-      </View>
-      <View>
-        <TextInput
-          onSubmitEditing={() => showAlert('Route Search not yet implemented')}
-          enterKeyHint="search"
-          returnKeyType="search"
-          inputMode="search"
-          placeholder="Search Bus Routes" />
-      </View>
-      <View>
-        <TextInput
-          onSubmitEditing={() => showAlert('Stop Search not yet implemented')}
-          enterKeyHint="search"
-          returnKeyType="search"
-          inputMode="search"
-          placeholder="Search Bus Stops" />
-        {/* TODO add search logic */}
       </View>
     </>
   );
