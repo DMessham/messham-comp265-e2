@@ -104,20 +104,11 @@ export default function App( {
       </View>
       <View>
         <TextInput
-          onSubmitEditing={() => showAlert('Route Search not yet implemented')}
+          onSubmitEditing={() => showAlert('Search not yet implemented')}
           enterKeyHint="search"
           returnKeyType="search"
           inputMode="search"
-          placeholder="Search Bus Routes" />
-      </View>
-      <View>
-        <TextInput
-          onSubmitEditing={() => showAlert('Stop Search not yet implemented')}
-          enterKeyHint="search"
-          returnKeyType="search"
-          inputMode="search"
-          placeholder="Search Bus Stops" />
-        {/* TODO add search logic */}
+          placeholder="Search Bus Routes & Stops" />
       </View>
       <ScrollView>
                 {/* routes List */}
@@ -231,7 +222,7 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: "#0F2F0A",
-    padding: Spacing.lg,
+    padding: Spacing.sm,
     gap: Spacing.md,
     paddingBottom: 0,
   },
