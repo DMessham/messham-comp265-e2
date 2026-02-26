@@ -9,7 +9,7 @@ export default function AboutScreen() {
         <>
         <Stack.Screen
             options={{
-                headerStyle: { backgroundColor: 'darkred', },
+                headerStyle: { backgroundColor: '#11243e', },
                 headerBackVisible: true,
             }}
         />
@@ -29,7 +29,7 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: '#25292e',
+      backgroundColor: '#11243e',
       justifyContent: 'center',
       alignItems: 'center',
       fontSize: 16
