@@ -18,7 +18,7 @@ export default function AboutScreen() {
             <Link href="/profile/settings" style={styles.button}>
                 Settings
             </Link>
-            <Link href="/profile/about" style={styles.button}>
+            <Link href="profile/about" style={styles.button}>
                 About TransitTrac
             </Link>
         </View>
