@@ -4,7 +4,7 @@ import { Link, Stack } from 'expo-router';
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops! Not Found', headerStyle: { backgroundColor: '#31040e' }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: 'bold', },}} />
+      <Stack.Screen options={{ title: 'Oops! Not Found', headerStyle: { backgroundColor: '#31040e' }, headerTintColor: '#fff', headerBackVisible: true, headerTitleStyle: { fontWeight: 'bold', },}} />
       <View style={styles.container}>
         <Text style={styles.titleText}>Error!</Text>
         <Text style={styles.labelText}>There's nothing here...</Text>

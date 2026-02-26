@@ -6,8 +6,8 @@ export default function TabLayout() {
       headerStyle: {
         backgroundColor: '#25292e',
       },
-      headerShadowVisible: false,
-      headerTintColor: '#fff',
+      headerShadowVisible: true,
+      headerTintColor: '#efe',
       tabBarStyle: {
         backgroundColor: '#151215',
       },

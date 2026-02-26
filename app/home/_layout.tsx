@@ -8,7 +8,8 @@ export default function RootLayout() {
       headerStyle: {
         backgroundColor: '#11240e',
       },
-      headerTintColor: '#fff',
+      headerShadowVisible: true,
+      headerTintColor: '#efe',
       headerTitleStyle: {
         fontWeight: 'bold',
       },

@@ -11,7 +11,7 @@ export default function Details() {
         onPress={() => {
           router.setParams({ name: 'Updated' });
         }}>
-        Update the title
+        show the {params.dataType} for {params.objType} {params.onestopID}
       </Text>
     </View>
   );
