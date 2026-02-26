@@ -1,8 +1,51 @@
 import { Link, } from 'expo-router';
+import {
+  Appbar,
+  Button,
+  Divider,
+  IconButton,
+  List,
+  Switch,
+  Text,
+  TextInput
+} from "react-native-paper";
 import { Spacing } from "../../constants/theme";
 import * as React from "react";
+import { useState } from 'react';
 import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View } from "react-native";
 
+
+let offlineModeStart = true;
+type routesRow = {
+  name: string;
+  routeNumber: string;  // MaterialIcon name, e.g. "weather-cloudy"
+  arrivalTime: number;
+  nextArrivalTime: number;
+  onestopID: string;
+  stops: stopListItem[]
+};
+
+type stopListItem = {
+  name: string;
+  address: string;
+  arrivalTime: number;
+  nextArrivalTime: number;
+  latitude: number;
+  longitude: number;
+  onestopID: string;
+  transitID: string;
+};
+
+type Props = {
+  city: string;
+  condition: string;
+  routes: routesRow[];
+};
+
+
+const transitFeedID = "o-c9k0-saskatoontransit"; //saskatoon transit
+
+const apiBaseURL = 'https://transit.land/api/v2/rest'
 
 let onColor = "rgb(95,155,95)"
 
@@ -15,18 +58,151 @@ function showAlert(message: string) {
 }
 
 
-export default function App() {
-  return (
-    <>
-      <View style={styles.container}>
-        <Text style={styles.titleText}>Home screen</Text>
-        <Link href="/home/details" style={styles.button}>
-          Go to Details screen
-        </Link>
+export default function App( {
+    city = "Saskatoon",
+
+    routes = [
+        {
+            name: "8th Street / City Center", routeNumber: "8", arrivalTime: 3, nextArrivalTime: 13, onestopID: "",
+            stops: [
+                { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+                { name: "Center Mall Terminal O/B", address: "3310 8th Street E", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+            ]
+        },
+        {
+            name: "The Meadows / Center Mall", routeNumber: "87", arrivalTime: 2, nextArrivalTime: 32, onestopID: "",
+            stops: [
+                { name: "Center Mall Terminal I/B", address: "3310 8th Street E", arrivalTime: 20, nextArrivalTime: 50, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+                { name: "The Meadows", address: "Taylor/Rosewood Gate N", arrivalTime: 32, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+            ]
+        },
+        {
+            name: "Lawson Heights / City Center", routeNumber: "30", arrivalTime: 21, nextArrivalTime: 13, onestopID: "",
+            stops: [
+                { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+                { name: "Lawson Terminal O/B", address: "Primrose Dr / Pinehouse Dr", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+            ]
+        }
+    ]
+}: Props) {
+
+    const [isOfflineMode, setIsOfflineMode] = useState(offlineModeStart);
+
+    const [routeSearchQuery, onChangeRouteSeach] = React.useState('');
+    const [stopSearchQuery, onChangeStopSeach] = React.useState('');
+
+    const toggleSwitch = () => setIsOfflineMode(previousState => !previousState); // copied right from the react native docs lol
+    return (
+        <View style={styles.screen}>
+      <View style={styles.hero}>
+
+        <ActivityIndicator size="large" color={onColor} />
+        <Text style={styles.hero}>It's taking a while to load maps...</Text>
+        <View style={styles.illustrationWrap}>
+        </View>
+        {/* TODO: add map */}
       </View>
-    </>
-  );
+      <View>
+        <TextInput
+          onSubmitEditing={() => showAlert('Route Search not yet implemented')}
+          enterKeyHint="search"
+          returnKeyType="search"
+          inputMode="search"
+          placeholder="Search Bus Routes" />
+      </View>
+      <View>
+        <TextInput
+          onSubmitEditing={() => showAlert('Stop Search not yet implemented')}
+          enterKeyHint="search"
+          returnKeyType="search"
+          inputMode="search"
+          placeholder="Search Bus Stops" />
+        {/* TODO add search logic */}
+      </View>
+      <ScrollView>
+                {/* routes List */}
+                {routes.map((row, idx) => (
+                    <View style={styles.routesCard}>
+                        <React.Fragment key={row.name}>
+                            <List.Item
+                                title={row.name}
+                                titleStyle={styles.routesDay}
+                                left={() => (
+                                    <Text style={styles.routesTemps}>
+                                        {row.routeNumber}
+
+                                    </Text>
+                                )}
+                                right={() => (
+                                    <Text style={styles.routesTemps}>
+                                        In {row.arrivalTime} & {row.nextArrivalTime} Minutes
+                                        {/* Show on map */}
+                                    </Text>
+
+                                )}
+                                style={styles.routesRow}
+                            />
+                            <Link href="/home/details" style={styles.button}>
+                              Show On Map
+                            </Link>
+                            <View style={styles.stopsCard}>
+                                {/* TODO: make hide/show functions work */}
+                                <React.Fragment key={`${row.name}-stoplistHeader`}>
+                                    <List.Item
+                                        title={`${row.stops.length} stops`}
+                                        titleStyle={styles.routesTemps}
+                                        right={() => (
+                                            <IconButton
+                                                icon="chevron-down"
+                                                size={22}
+                                                iconColor="rgba(255,255,255,0.95)"
+
+                                                style={styles.iconBtnTight}
+                                            // onPress={onPressSettings}
+                                            />
+                                        )}
+                                        style={styles.stoplistHeaderRow}
+                                    />
+
+                                </React.Fragment>
+                                {/* stop list */}
+                                {row.stops.map((row2, idx) => (
+                                    <React.Fragment key={`${row.name}+${row2.name}-stoplistHeader`}>
+                                        <List.Item
+                                            title={row2.name}
+                                            titleStyle={styles.routesDay}
+                                            left={() => (
+                                                // <IconSymbol size={22} name="busstop" color="rgba(255,255,255,0.9)"
+                                                //     style={styles.iconBtnTight} />
+                                                <Image
+                                                    style={styles.stopIcon}
+                                                    source={{
+                                                    uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAzCAYAAAA6oTAqAAAAEXRFWHRTb2Z0d2FyZQBwbmdjcnVzaEB1SfMAAABQSURBVGje7dSxCQBACARB+2/ab8BEeQNhFi6WSYzYLYudDQYGBgYGBgYGBgYGBgYGBgZmcvDqYGBgmhivGQYGBgYGBgYGBgYGBgYGBgbmQw+P/eMrC5UTVAAAAABJRU5ErkJggg==',
+                                                    }}
+                                                />
+                                            )}
+                                            right={() => (
+                                                <Text style={styles.routesTemps}>
+                                                    In {row2.arrivalTime} & {row2.nextArrivalTime} Minutes
+                                                </Text>
+                                            )}
+                                            style={styles.routesRow}
+                                        />
+                                        {idx < row.stops.length - 1 ? (
+                                            <Divider style={styles.divider} />
+                                        ) : null}
+                                    </React.Fragment>
+                                ))}
+                            </View>
+                        </React.Fragment>
+                    </View>
+
+                ))}
+            </ScrollView>
+    </View>
+    );
 }
+
 
 const styles = StyleSheet.create({
   container: {
