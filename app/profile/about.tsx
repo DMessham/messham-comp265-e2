@@ -1,6 +1,8 @@
 
 import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View, Text } from "react-native";
 import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
+
+import { Spacing } from "../../constants/theme";
 export default function AboutScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();

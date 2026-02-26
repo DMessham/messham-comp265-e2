@@ -8,10 +8,11 @@ export default function Details() {
   return (
     <View style={styles.container}>
       <Text
+      style={styles.text}
         onPress={() => {
           router.setParams({ name: 'Updated' });
         }}>
-        show the {params.dataType} for {params.objType} {params.onestopID}
+        TODO: show the {params.dataType} for {params.objType} {params.onestopID}
       </Text>
     </View>
   );
@@ -22,5 +23,25 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: '#061006',
+    fontSize: 16,
+    color: '#eee'
+  },
+  text: {
+    color: '#efefef',
+  },
+  titleText: {
+    color: '#eee',
+    fontSize: 56
+  },
+  labelText: {
+    color: '#eee8',
+    fontSize: 20
+  },
+  button: {
+    fontSize: 20,
+    textDecorationLine: 'underline',
+    color: '#eeee',
   },
 });
+

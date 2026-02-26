@@ -7,13 +7,21 @@ import {
   List,
   Switch,
   Text,
-  TextInput
+  TextInput,
+  ProgressBar,
+  MD3LightTheme as DefaultTheme,
+  PaperProvider
 } from "react-native-paper";
+import { paperDark } from '../../constants/theme';
 import { Spacing } from "../../constants/theme";
 import * as React from "react";
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View } from "react-native";
 
+const theme = {
+  ...DefaultTheme,
+  colors: paperDark.colors, // Copy it from the color codes scheme and then use it here
+};
 
 let offlineModeStart = true;
 type routesRow = {
@@ -58,152 +66,156 @@ function showAlert(message: string) {
 }
 
 
-export default function App( {
-    city = "Saskatoon",
+export default function App({
+  city = "Saskatoon",
 
-    routes = [
-        {
-            name: "8th Street / City Center", routeNumber: "8", arrivalTime: 3, nextArrivalTime: 13, onestopID: "01",
-            stops: [
-                { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
-                { name: "Center Mall Terminal O/B", address: "3310 8th Street E", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
-            ]
-        },
-        {
-            name: "The Meadows / Center Mall", routeNumber: "87", arrivalTime: 2, nextArrivalTime: 32, onestopID: "02",
-            stops: [
-                { name: "Center Mall Terminal I/B", address: "3310 8th Street E", arrivalTime: 20, nextArrivalTime: 50, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
-                { name: "The Meadows", address: "Taylor/Rosewood Gate N", arrivalTime: 32, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
-            ]
-        },
-        {
-            name: "Lawson Heights / City Center", routeNumber: "30", arrivalTime: 21, nextArrivalTime: 13, onestopID: "03",
-            stops: [
-                { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
-                { name: "Lawson Terminal O/B", address: "Primrose Dr / Pinehouse Dr", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
-            ]
-        }
-    ]
+  routes = [
+    {
+      name: "8th Street / City Center", routeNumber: "8", arrivalTime: 3, nextArrivalTime: 13, onestopID: "08",
+      stops: [
+        { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+        { name: "Center Mall Terminal O/B", address: "3310 8th Street E", arrivalTime: 2, nextArrivalTime: 12, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+      ]
+    },
+    {
+      name: "The Meadows / Center Mall", routeNumber: "87", arrivalTime: 2, nextArrivalTime: 32, onestopID: "87",
+      stops: [
+        { name: "Center Mall Terminal I/B", address: "3310 8th Street E", arrivalTime: 20, nextArrivalTime: 50, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+        { name: "The Meadows", address: "Taylor/Rosewood Gate N", arrivalTime: 32, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+      ]
+    },
+    {
+      name: "Lawson Heights / City Center", routeNumber: "30", arrivalTime: 21, nextArrivalTime: 13, onestopID: "30",
+      stops: [
+        { name: "Downtown Terminal West", address: "23rd St E / 3rd Ave N", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" },
+        { name: "Lawson Terminal O/B", address: "Primrose Dr / Pinehouse Dr", arrivalTime: 20, nextArrivalTime: 62, latitude: -2, longitude: 2, onestopID: "onestopID", transitID: "transitStopID" }
+      ]
+    }
+  ]
 }: Props) {
 
-    const [isOfflineMode, setIsOfflineMode] = useState(offlineModeStart);
+  const [isOfflineMode, setIsOfflineMode] = useState(offlineModeStart);
 
-    const [routeSearchQuery, onChangeRouteSeach] = React.useState('');
-    const [stopSearchQuery, onChangeStopSeach] = React.useState('');
+  const [routeSearchQuery, onChangeRouteSeach] = React.useState('');
+  const [stopSearchQuery, onChangeStopSeach] = React.useState('');
 
-    const toggleSwitch = () => setIsOfflineMode(previousState => !previousState); // copied right from the react native docs lol
-    return (
-        <View style={styles.screen}>
-      <View style={styles.hero}>
+  const toggleSwitch = () => setIsOfflineMode(previousState => !previousState); // copied right from the react native docs lol
+  return (
 
-        <ActivityIndicator size="large" color={onColor} />
-        <Text style={styles.hero}>It's taking a while to load maps...</Text>
-        <View style={styles.illustrationWrap}>
+    <PaperProvider theme={theme}>
+      <View style={styles.screen}>
+        <View style={styles.hero}>
+
+          {/* <ActivityIndicator size="large" color={onColor} /> */}
+          <Text style={styles.hero}>It's taking a while to get realtime info...</Text>
+          <ProgressBar indeterminate />
+          <View style={styles.illustrationWrap}>
+          </View>
+          {/* TODO: add map */}
         </View>
-        {/* TODO: add map */}
+        <View>
+          <TextInput
+            onSubmitEditing={() => showAlert('Search not yet implemented')}
+            enterKeyHint="search"
+            returnKeyType="search"
+            inputMode="search"
+            placeholder="Search Bus Routes & Stops" />
+        </View>
+        <ScrollView>
+          {/* routes List */}
+          {routes.map((row, idx) => (
+            <View style={styles.routesCard}>
+              <React.Fragment key={row.name}>
+                <List.Item
+                  title={row.name}
+                  titleStyle={styles.routesDay}
+                  left={() => (
+                    <Text style={styles.routesTemps}>
+                      {row.routeNumber}
+
+                    </Text>
+                  )}
+                  right={() => (
+                    <Text style={styles.routesTemps}>
+                      In {row.arrivalTime} & {row.nextArrivalTime} Minutes
+                      {/* Show on map */}
+                    </Text>
+
+                  )}
+                  style={styles.routesRow}
+                />
+
+                <View style={styles.stopsCard}>
+                  {/* TODO: make hide/show functions work */}
+                  <React.Fragment key={`${row.name}-stoplistHeader`}>
+                    <List.Item
+                      title={`${row.stops.length} stops`}
+                      titleStyle={styles.routesTemps}
+                      right={() => (
+                        <>
+                          <Link
+                            style={styles.button}
+                            href={{
+                              pathname: '/home/details',
+                              params: { onestopID: row.onestopID, objType: 'route', dataType: 'map' }
+                            }}> Show On Map</Link>
+                          <IconButton
+                            icon="chevron-down"
+                            size={22}
+                            iconColor="rgba(255,255,255,0.95)"
+
+                            style={styles.iconBtnTight}
+                          // onPress={onPressSettings}
+                          />
+                        </>
+
+                      )}
+
+
+
+                      style={styles.stoplistHeaderRow}
+                    />
+
+                  </React.Fragment>
+                  {/* stop list */}
+                  {row.stops.map((row2, idx) => (
+                    <React.Fragment key={`${row.name}+${row2.name}-stoplistHeader`}>
+                      <List.Item
+                        title={row2.name}
+                        titleStyle={styles.routesDay}
+                        left={() => (
+                          // <IconSymbol size={22} name="busstop" color="rgba(255,255,255,0.9)"
+                          //     style={styles.iconBtnTight} />
+                          <Image
+                            style={styles.stopIcon}
+                            source={{
+                              uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAzCAYAAAA6oTAqAAAAEXRFWHRTb2Z0d2FyZQBwbmdjcnVzaEB1SfMAAABQSURBVGje7dSxCQBACARB+2/ab8BEeQNhFi6WSYzYLYudDQYGBgYGBgYGBgYGBgYGBgZmcvDqYGBgmhivGQYGBgYGBgYGBgYGBgYGBgbmQw+P/eMrC5UTVAAAAABJRU5ErkJggg==',
+                            }}
+                          />
+                        )}
+                        right={() => (
+                          <Text style={styles.routesTemps}>
+                            In {row2.arrivalTime} & {row2.nextArrivalTime} Minutes
+                          </Text>
+
+                        )}
+                        style={styles.routesRow}
+                      />
+                      {idx < row.stops.length - 1 ? (
+                        <Divider style={styles.divider} />
+                      ) : null}
+                    </React.Fragment>
+                  ))}
+                </View>
+
+              </React.Fragment>
+            </View>
+
+          ))}
+        </ScrollView>
       </View>
-      <View>
-        <TextInput
-          onSubmitEditing={() => showAlert('Search not yet implemented')}
-          enterKeyHint="search"
-          returnKeyType="search"
-          inputMode="search"
-          placeholder="Search Bus Routes & Stops" />
-      </View>
-      <ScrollView>
-                {/* routes List */}
-                {routes.map((row, idx) => (
-                    <View style={styles.routesCard}>
-                        <React.Fragment key={row.name}>
-                            <List.Item
-                                title={row.name}
-                                titleStyle={styles.routesDay}
-                                left={() => (
-                                    <Text style={styles.routesTemps}>
-                                        {row.routeNumber}
-
-                                    </Text>
-                                )}
-                                right={() => (
-                                    <Text style={styles.routesTemps}>
-                                        In {row.arrivalTime} & {row.nextArrivalTime} Minutes
-                                        {/* Show on map */}
-                                    </Text>
-
-                                )}
-                                style={styles.routesRow}
-                            />
-                            
-                            <View style={styles.stopsCard}>
-                                {/* TODO: make hide/show functions work */}
-                                <React.Fragment key={`${row.name}-stoplistHeader`}>
-                                    <List.Item
-                                        title={`${row.stops.length} stops`}
-                                        titleStyle={styles.routesTemps}
-                                        right={() => (
-                                          <>
-                                            <Link 
-                                              style={styles.button}
-                                              href={{
-                                              pathname: '/home/details',
-                                              params: { onestopID: row.onestopID, objType: 'route', dataType: 'map' }
-                                            }}> Show On Map</Link>
-                                            <IconButton
-                                                icon="chevron-down"
-                                                size={22}
-                                                iconColor="rgba(255,255,255,0.95)"
-
-                                                style={styles.iconBtnTight}
-                                            // onPress={onPressSettings}
-                                            />
-                                          </>
-                                            
-                                        )}
-
-
-                                        
-                                        style={styles.stoplistHeaderRow}
-                                    />
-
-                                </React.Fragment>
-                                {/* stop list */}
-                                {row.stops.map((row2, idx) => (
-                                    <React.Fragment key={`${row.name}+${row2.name}-stoplistHeader`}>
-                                        <List.Item
-                                            title={row2.name}
-                                            titleStyle={styles.routesDay}
-                                            left={() => (
-                                                // <IconSymbol size={22} name="busstop" color="rgba(255,255,255,0.9)"
-                                                //     style={styles.iconBtnTight} />
-                                                <Image
-                                                    style={styles.stopIcon}
-                                                    source={{
-                                                    uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAzCAYAAAA6oTAqAAAAEXRFWHRTb2Z0d2FyZQBwbmdjcnVzaEB1SfMAAABQSURBVGje7dSxCQBACARB+2/ab8BEeQNhFi6WSYzYLYudDQYGBgYGBgYGBgYGBgYGBgZmcvDqYGBgmhivGQYGBgYGBgYGBgYGBgYGBgbmQw+P/eMrC5UTVAAAAABJRU5ErkJggg==',
-                                                    }}
-                                                />
-                                            )}
-                                            right={() => (
-                                                <Text style={styles.routesTemps}>
-                                                    In {row2.arrivalTime} & {row2.nextArrivalTime} Minutes
-                                                </Text>
-                                                
-                                            )}
-                                            style={styles.routesRow}
-                                        />
-                                        {idx < row.stops.length - 1 ? (
-                                            <Divider style={styles.divider} />
-                                        ) : null}
-                                    </React.Fragment>
-                                ))}
-                            </View>
-                            
-                        </React.Fragment>
-                    </View>
-
-                ))}
-            </ScrollView>
-    </View>
-    );
+    </PaperProvider>
+  );
 }
 
 
@@ -227,9 +239,11 @@ const styles = StyleSheet.create({
     fontSize: 20
   },
   button: {
-    fontSize: 20,
+    fontSize: 16,
     textDecorationLine: 'underline',
     color: '#fff',
+    padding: Spacing.sm,
+    gap: Spacing.md,
   },
   screen: {
     flex: 1,

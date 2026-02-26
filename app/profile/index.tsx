@@ -1,4 +1,4 @@
-
+import { Spacing } from "../../constants/theme";
 import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, Image, Platform, ScrollView, StyleSheet, View, Text } from "react-native";
 
@@ -9,7 +9,7 @@ export default function AboutScreen() {
         <>
         <Stack.Screen
             options={{
-                headerStyle: { backgroundColor: '#11243e', },
+                headerStyle: { backgroundColor: '#05172e', },
                 headerBackVisible: true,
             }}
         />
@@ -49,5 +49,7 @@ const styles = StyleSheet.create({
       fontSize: 20,
       textDecorationLine: 'underline',
       color: '#fff',
+      padding: Spacing.sm,
+      gap: Spacing.md,
     },
   });
